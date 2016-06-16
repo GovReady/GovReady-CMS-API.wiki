@@ -23,5 +23,12 @@ Other sensitive information collected includes:
 
 ### How is this information kept secure
 
+GovReady WordPress plugin and Drupal module ("agent") have data architecture whereby data is only posted from the agent to the GovReady API.  The API can never request data directly, although it polls the agents regularly to request that the POST the latest plugin and account information to the API. See the system architecture diagram below.  All requests must be signed with a token that expires after 60 minutes.
+
+Overview of security safeguards:
 * All data is sent to the GovReady API via HTTPS
 * All data stored on the GovReady server is encrypted (salted and hashed)
+* All requests must be signed with a token that expires after 60 minutes. The [Auth0](http://auth0.com) API is used for all user accounts and keys.
+
+Overview of system architecture:
+![GovReady API system architecture](https://cloud.githubusercontent.com/assets/550909/16102556/62af1390-3325-11e6-9dfa-205e721842e8.png)
