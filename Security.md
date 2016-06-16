@@ -6,9 +6,9 @@ This is a working document that contains an overview of the data collected by th
 
 After initializing your site, The GovReady WordPress plugin or Drupal module will contact the GovReady API a begin sending it information.  This information includes:
 
-* Accounts on the website
 * Plugins and plugin versions installed on the website
 * Information about the server software and versions
+* List of usernames and associated emails (no passwords)
 
 After the plugin is installed, the GovReady API will occasionally ping your website to request updated information.  After it is pinged, the GovReady WordPress plugin or Drupal module will send the information directly to the GovReady API.  Information is not available from your website via an API, it can only be posted directly to the GovReady API server. (See attached server architecture diagram below).
 
