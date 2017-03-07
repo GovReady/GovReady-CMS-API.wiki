@@ -23,15 +23,6 @@ sudo apt-get install -y mongodb-org
 service mongod status
 # Create database and user (https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
 
-
-# Install RabbitMQ
-echo 'deb http://www.rabbitmq.com/debian/ testing main' |
-        sudo tee /etc/apt/sources.list.d/rabbitmq.list
-wget -O- https://www.rabbitmq.com/rabbitmq-signing-key-public.asc |
-        sudo apt-key add -
-sudo apt-get update
-sudo apt-get install rabbitmq-server    
-
 # Install and run GovReady-CMS-API
 cd /var/local
 git clone https://github.com/GovReady/GovReady-CMS-API.git
@@ -46,5 +37,6 @@ Copy `.env.example` to `.env`, and complete the details. The GovReady API uses [
 authentication, so you will need to create an account (free accounts are available and fully-functional).
 
 ```
-sudo forever -w ./bin/www 
+# Run in background
+forever start ./bin/www 
 ```
