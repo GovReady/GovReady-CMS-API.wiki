@@ -57,12 +57,14 @@ npm install -g forever
 apt-get install python
 
 # Install MongoDB
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.0.list
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
+echo "deb http://repo.mongodb.org/apt/ubuntu xenial/mongodb-org/3.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-3.2.list
 sudo apt-get update
-sudo apt-get install -y mongodb-org
-service mongod status
-# ^^^ Should this be 'status' or 'start'? Mongod asking for root credentials.
+sudo apt-get install mongodb-org
+# Note: on plugin.govready.com we are using mLab, so we only need to verify that mongo is installed
+mongo --version
+# If you want to run the mongodb locally, you will need to create a service file. 
+# See https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-ubuntu-16-04 for details
 # Create database and user (https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
 
 # Install and run GovReady-CMS-API
