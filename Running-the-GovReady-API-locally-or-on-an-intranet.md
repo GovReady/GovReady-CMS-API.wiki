@@ -1,6 +1,6 @@
 Depending on your network setup and security requirements, you may prefer to run the GovReady API locally rather than connecting to https://plugin.govready.com.  
 
-## Installation
+## Install `nvm` and `node`
 
 Commands to run to setup Ubuntu 14.04 / 16.04 server:
 ```
@@ -13,10 +13,18 @@ nvm install 6
 node -v
 npm install -g forever
 
-# Install python (for Let's Encrypt)
+```
+
+
+##  Install python (for Let's Encrypt)
+```
 apt-get install python
 
-# Install MongoDB
+```
+
+
+## Install MongoDB
+```
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
 # Ubuntu 16.04 has a different key
 # sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv EA312927
@@ -41,17 +49,22 @@ ExecStart=/usr/bin/mongod --quiet --config /etc/mongod.conf
 WantedBy=multi-user.target
 ```
 
-Create database and user
+## Start mongodb and create database and user
 - follow instructions from https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
 - Reference: https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
 
-Install and run GovReady-CMS-API
 ```
-# Install and run GovReady-CMS-API
+service mongod start
+mongo
+# create database and users
+```
+
+## Install and run GovReady-CMS-API
+```
 cd /var/local
 git clone https://github.com/GovReady/GovReady-CMS-API.git
 cd GovReady-CMS-API
-nano .env
+touch .env
 npm install
 ```
 
