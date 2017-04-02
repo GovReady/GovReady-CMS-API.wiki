@@ -77,16 +77,19 @@ mongo -u 'govready' -p 'passwordhere' localhost/govready-cms-api
 cd /var/local
 git clone https://github.com/GovReady/GovReady-CMS-API.git
 cd GovReady-CMS-API
-touch .env
 npm install
 ```
 
-
-## Configuration and running the API
+## Configuring the API Service
 
 Copy `.env.example` to `.env`, and complete the details. The GovReady API uses [Auth0](https://auth0.com) for
 authentication, so you will need to create an account (free accounts are available and fully-functional).
+```
+cp .env.example .env
+# edit .env with appropriate values, such as mongodb database user credentials
+```
 
+## Running the API Service
 ```
 # Run in foreground
 node ./bin/www
