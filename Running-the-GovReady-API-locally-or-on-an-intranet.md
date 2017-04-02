@@ -8,6 +8,7 @@ Commands to run to setup Ubuntu 14.04 / 16.04 server:
 apt-get update
 apt-get install git
 wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.31.0/install.sh | bash
+# Follow terminal instruction to restart terminal to start nvm (e.g., logout and log in)
 nvm install 6
 node -v
 npm install -g forever
