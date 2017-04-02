@@ -1,4 +1,6 @@
-Depending on your network setup and security requirements, you may prefer to run the GovReady API locally rather than connecting to https://plugin.govready.com.  
+GovReady CMS-API runs as Software as a Service on a server at https://plugin.govready.com managed by GovReady PBC.
+
+Depending on your network setup and security requirements, you may prefer to run and connect your dashboard to your own GovReady CMS-API server. The following are instructions for installing GovReady CMS-API server on Ubuntu.
 
 ## Install `nvm` and `node`
 
