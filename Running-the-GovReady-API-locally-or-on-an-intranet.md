@@ -25,62 +25,33 @@ sudo apt-get update
 sudo apt-get install -y mongodb-org
 service mongod status
 
-# Create database and user
-#  see: https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
-#       https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
+```
 
+Create `/etc/systemd/system/mongodb.service` with the below content:
+```
+[Unit]
+Description=High-performance, schema-free document-oriented database
+After=network.target
+
+[Service]
+User=mongodb
+ExecStart=/usr/bin/mongod --quiet --config /etc/mongod.conf
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Create database and user
+- follow instructions from https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
+- Reference: https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
+
+Install and run GovReady-CMS-API
+```
 # Install and run GovReady-CMS-API
 cd /var/local
 git clone https://github.com/GovReady/GovReady-CMS-API.git
 cd GovReady-CMS-API
 nano .env
-npm install
-```
-
-Commands to run to setup RHEL 7.2 server:
-```
-# Change to root
-sudo su -
-
-# Install node via nvm
-yum update
-yum install -y wget git
-wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.31.0/install.sh | bash
-nvm install 6
-node -v
-npm install -g forever
-
-# Install python (for Let's Encrypt)
-# RHEL ships with python 2.7
-# yum install -y python
-
-# Install MongoDB
-# Below instructions from https://docs.mongodb.com/manual/tutorial/install-mongodb-on-red-hat/
-# Create MongoDB yum repo file
-echo "[mongodb-org-3.4]
-name=MongoDB Repository
-baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/3.4/x86_64/
-gpgcheck=1
-enabled=1
-gpgkey=https://www.mongodb.org/static/pgp/server-3.4.asc" > /etc/yum.repos.d/mongodb-org-3.4.repo
-# Install mongodb community edition
-yum install -y mongodb-org
-
-# Configure SELinux for MongoDB (https://docs.mongodb.com/manual/tutorial/install-mongodb-on-red-hat/)
-
-# Start MongoDB
-sudo service mongod start
-sudo service mongod status
-
-# Create database and user
-#  see: https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
-#       https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
-
-# Install and run GovReady-CMS-API
-cd /var/local
-git clone https://github.com/GovReady/GovReady-CMS-API.git
-cd GovReady-CMS-API
-touch .env
 npm install
 ```
 
