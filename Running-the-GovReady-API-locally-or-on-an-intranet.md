@@ -16,14 +16,14 @@ npm install -g forever
 ```
 
 
-##  Install python (for Let's Encrypt)
+##  Install `python` (for Let's Encrypt)
 ```
 apt-get install python
 
 ```
 
 
-## Install MongoDB
+## Install `mongodb`
 ```
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
 # Ubuntu 16.04 has a different key
@@ -49,7 +49,7 @@ ExecStart=/usr/bin/mongod --quiet --config /etc/mongod.conf
 WantedBy=multi-user.target
 ```
 
-Start mongodb and create database and user
+Start `mongodb` and create database and user
 - follow instructions from https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
 - Reference: https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
 
@@ -59,7 +59,7 @@ mongo
 # create database and users
 ```
 
-## Install and run GovReady-CMS-API
+## Install and run `GovReady-CMS-API`
 ```
 cd /var/local
 git clone https://github.com/GovReady/GovReady-CMS-API.git
