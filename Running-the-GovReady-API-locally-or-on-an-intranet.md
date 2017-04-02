@@ -49,7 +49,7 @@ ExecStart=/usr/bin/mongod --quiet --config /etc/mongod.conf
 WantedBy=multi-user.target
 ```
 
-## Start mongodb and create database and user
+Start mongodb and create database and user
 - follow instructions from https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
 - Reference: https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
 
