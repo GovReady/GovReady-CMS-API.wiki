@@ -24,7 +24,10 @@ echo "deb http://repo.mongodb.org/apt/ubuntu "$(lsb_release -sc)"/mongodb-org/3.
 sudo apt-get update
 sudo apt-get install -y mongodb-org
 service mongod status
-# Create database and user (https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
+
+# Create database and user
+#  see: https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
+#       https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
 
 # Install and run GovReady-CMS-API
 cd /var/local
@@ -68,7 +71,10 @@ yum install -y mongodb-org
 # Start MongoDB
 sudo service mongod start
 sudo service mongod status
-# Create database and user (https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
+
+# Create database and user
+#  see: https://scalegrid.io/blog/getting-started-with-user-management-in-mongodb/ 
+#       https://docs.mongodb.com/manual/tutorial/manage-users-and-roles/)
 
 # Install and run GovReady-CMS-API
 cd /var/local
