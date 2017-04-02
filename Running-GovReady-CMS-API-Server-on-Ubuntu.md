@@ -61,8 +61,15 @@ Start `mongodb` and create database and user
 
 ```
 service mongod start
-mongo
 # create database and users
+mongo
+> use govready-cms-api
+> db.createUser({'user':'govready', 'pwd':'passwordhere', roles:['readWrite']})
+> show users
+> exit
+
+# test login
+mongo -u 'govready' -p 'passwordhere' localhost/govready-cms-api
 ```
 
 ## Install and run `GovReady-CMS-API`
