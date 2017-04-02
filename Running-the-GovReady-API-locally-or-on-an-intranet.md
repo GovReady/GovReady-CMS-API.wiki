@@ -85,6 +85,9 @@ Copy `.env.example` to `.env`, and complete the details. The GovReady API uses [
 authentication, so you will need to create an account (free accounts are available and fully-functional).
 
 ```
+# Run in foreground
+node ./bin/www
+
 # Run in background
 forever start ./bin/www 
 ```
