@@ -75,19 +75,24 @@ mongo -u 'govready' -p 'passwordhere' localhost/govready-cms-api
 ## Install and run `GovReady-CMS-API`
 ```
 cd /var/local
+git clone git@github.com:GovReady/Govready-Agent-Client.git
 git clone https://github.com/GovReady/GovReady-CMS-API.git
 cd GovReady-CMS-API
 npm install
+mv public public.bak
+ln -s /var/local/Govready-Agent-Client/dist  /var/local/GovReady-CMS-API/public
 ```
 
 ## Configuring the API Service
 
-Copy `.env.example` to `.env`, and complete the details. The GovReady API uses [Auth0](https://auth0.com) for
-authentication, so you will need to create an account (free accounts are available and fully-functional).
+Copy `.env.example` to `.env`, and complete the details.
 ```
 cp .env.example .env
 # edit .env with appropriate values, such as mongodb database user credentials
 ```
+
+The GovReady API uses [Auth0](https://auth0.com) for
+authentication, so you will need to create an account (free accounts are available and fully-functional). If you are adding a server to GovReady, and want the dashboard to be available at the CMS-API homepage (example: (plugin.govready.com)[https://plugin.govready.com]), all you need to do is add your url to 
 
 ## Running the API Service
 ```
