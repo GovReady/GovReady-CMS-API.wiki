@@ -75,12 +75,12 @@ mongo -u 'govready' -p 'passwordhere' localhost/govready-cms-api
 ## Install and run `GovReady-CMS-API`
 ```
 cd /var/local
-git clone git@github.com:GovReady/Govready-Agent-Client.git
+git clone https://github.com/GovReady/GovReady-Agent-Client.git
 git clone https://github.com/GovReady/GovReady-CMS-API.git
 cd GovReady-CMS-API
 npm install
 mv public public.bak
-ln -s /var/local/Govready-Agent-Client/dist  /var/local/GovReady-CMS-API/public
+ln -s /var/local/GovReady-Agent-Client/dist/ /var/local/GovReady-CMS-API/public
 ```
 
 ## Configuring the API Service
@@ -92,7 +92,7 @@ cp .env.example .env
 ```
 
 The GovReady API uses [Auth0](https://auth0.com) for
-authentication, so you will need to create an account (free accounts are available and fully-functional). If you are adding a server to GovReady, and want the dashboard to be available at the CMS-API homepage (example: (plugin.govready.com)[https://plugin.govready.com]), all you need to do is add your url to 
+authentication, so you will need to create an account (free accounts are available and fully-functional). If you are adding a server to a GovReady subdomain (for example (plugin.govready.com)[https://plugin.govready.com]) there should be no Auth0 configuration tweaks necessary. Otherwise you will need to login to the Auth0 Dashboard and add your domain to the (Allowed Origins (CORS))[https://manage.auth0.com/#/clients/HbYZO5QXKfgNshjKlhZGizskiaJH9kGH/settings] field.
 
 ## Running the API Service
 ```
